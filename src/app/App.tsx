@@ -142,7 +142,7 @@ export default function App() {
             </div>
             
             <h1 className="mb-6 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-green-500 text-6xl tracking-tight">
-              CHRISTMAS DINNER
+              CHRISTMAS PARTY
             </h1>
             
             <div className="text-red-400 tracking-[0.3em] text-sm mb-8 font-light">
