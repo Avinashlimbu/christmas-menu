@@ -241,7 +241,7 @@ export default function App() {
 
       {/* Music Player */}
       <audio ref={audioRef} loop>
-        <source src="/christmas-music.mp3" type="audio/mpeg" />
+        <source src='/christmas-menu/christmas-music.mp3' type="audio/mpeg" />
       </audio>
       
       <button 
