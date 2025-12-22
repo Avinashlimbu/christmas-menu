@@ -1,9 +1,30 @@
 import { Snowflake, Sparkles, UtensilsCrossed, Gift, CandyCane, Bell, Star } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { MenuSection, MenuItemData } from './components/MenuSection';
 import { ChristmasOrnaments, FloatingSnowflakes, ChristmasTrees, GarlandDivider } from './components/ChristmasDecoration';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 
 export default function App() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const toggleMusic = async () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        try {
+          await audioRef.current.play();
+          setIsPlaying(true);
+        } catch (error) {
+          console.log('Playback failed:', error);
+          setIsPlaying(false);
+        }
+      }
+    }
+  };
+
   const appetizers: MenuItemData[] = [
     {
       id: 'app1',
@@ -142,7 +163,7 @@ export default function App() {
             </div>
             
             <h1 className="mb-6 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-green-500 text-6xl tracking-tight">
-              CHRISTMAS PARTY
+              CHRISTMAS DINNER
             </h1>
             
             <div className="text-red-400 tracking-[0.3em] text-sm mb-8 font-light">
@@ -217,6 +238,19 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Music Player */}
+      <audio ref={audioRef} loop>
+        <source src="/christmas-music.mp3" type="audio/mpeg" />
+      </audio>
+      
+      <button 
+        onClick={toggleMusic}
+        className="fixed bottom-6 left-6 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full p-4 shadow-[0_0_20px_rgba(255,0,0,0.3)] hover:shadow-[0_0_30px_rgba(255,0,0,0.5)] transition-all z-50"
+        aria-label={isPlaying ? 'Pause music' : 'Play music'}
+      >
+        <span className="text-2xl">{isPlaying ? '🔇' : '🎵'}</span>
+      </button>
     </div>
   );
 }
