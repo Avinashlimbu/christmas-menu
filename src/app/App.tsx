@@ -152,24 +152,6 @@ export default function App() {
             </div>
           </div>
           
-          {/* Location */}
-          <div className="mb-8">
-            <a 
-              href="https://www.google.com/maps/dir//%E3%80%92333-0857+Saitama,+Kawaguchi,+Koyaba,+47-1+%E3%82%B7%E3%82%A8%E3%83%AB%E3%83%97%E3%83%AC%E3%83%BC%E3%83%8C/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x6018eac4cfc72e5b:0x1913dfac5852a447?sa=X&ved=1t:707&ictx=111" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white/5 backdrop-blur-lg border border-green-500/30 shadow-lg shadow-green-500/10 hover:shadow-green-500/20 hover:bg-white/10 transition-all group"
-            >
-              <MapPin className="w-5 h-5 text-green-400 group-hover:scale-110 transition-transform" />
-              <span className="text-neutral-300 group-hover:text-white transition-colors">
-                シエルプレーヌ203
-              </span>
-              <span className="text-xs text-green-400/60 group-hover:text-green-400 transition-colors">
-                ↗
-              </span>
-            </a>
-          </div>
-          
           {/* Modern Header Content */}
           <div className="max-w-4xl mx-auto">
             <div className="inline-block mb-8">
