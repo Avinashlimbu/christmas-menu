@@ -1,0 +1,51 @@
+/* Hand-drawn holiday card: flat risograph colors on warm paper */
+:root {
+  --paper: #f7f1e3;
+  --pencil: #3b2a20;
+  --riso-red: #d6453d;
+  --pine: #2f5d50;
+  --mustard: #e0a526;
+
+  --font-hand-en: 'Patrick Hand', 'Klee One', cursive;
+  --font-hand-jp: 'Klee One', serif;
+  --font-body: 'Zen Kaku Gothic New', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--pencil);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { font-family: var(--font-hand-en); font-weight: 400; margin: 0; }
+
+.header { text-align: center; margin-bottom: 2.5rem; }
+.date { color: var(--pine); margin: 0 0 0.5rem; font-size: 0.9rem; }
+h1 { color: var(--riso-red); font-size: 3rem; line-height: 1.1; transform: rotate(-1.5deg); }
+.jp-title { font-family: var(--font-hand-jp); margin: 0.5rem 0 0; }
+
+.course { margin-bottom: 2.5rem; }
+h2 {
+  color: var(--pine);
+  font-size: 2rem;
+  border-bottom: 3px solid var(--mustard); /* placeholder for a hand-drawn divider */
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.dish { margin-bottom: 1.25rem; }
+h3 { font-size: 1.5rem; }
+.dish p { margin: 0.25rem 0 0; font-size: 0.95rem; }
+
+.footer { text-align: center; margin-top: 3rem; }
+.signature { font-family: var(--font-hand-en); color: var(--riso-red); font-size: 1.6rem; margin: 0; }
