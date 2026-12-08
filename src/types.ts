@@ -30,6 +30,13 @@ export type LocationData = {
   mapsUrl: string
 }
 
+// Network name only. The password never goes in the repo: it lives on the printed QR card.
+export type WifiData = {
+  network: string
+  hint: string
+  jpHint: string
+}
+
 export type FooterData = {
   signature: string
   thanks: string
@@ -62,6 +69,7 @@ export type Menu = {
   note: NoteData
   choose: ChooseData
   location: LocationData
+  wifi: WifiData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData

@@ -3,6 +3,7 @@ import menuJson from './data/menu.json'
 import type { Menu } from './types'
 import Header from './components/Header'
 import Location from './components/Location'
+import WifiCard from './components/WifiCard'
 import Course from './components/Course'
 import Footer from './components/Footer'
 import MusicToggle from './components/MusicToggle'
@@ -49,6 +50,7 @@ export default function App() {
 
       <Header {...menu.header}>
         <Location {...menu.location} />
+        <WifiCard {...menu.wifi} />
       </Header>
       <Divider fancy />
 

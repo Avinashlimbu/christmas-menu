@@ -378,3 +378,23 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .loc-text b { display: block; font-family: "Caveat Brush", cursive; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--pine); }
 .loc-jp { display: block; font-family: "Klee One", serif; font-size: 1rem; }
 .loc-text small { display: block; margin-top: 4px; font-size: .75rem; color: var(--ink-soft); }
+
+/* Wi-Fi: a small taped note under the map, tilted the other way */
+.wifi {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  width: fit-content; max-width: 100%;
+  margin: 14px auto 6px;
+  padding: 8px 12px 6px 10px;
+  background: var(--paper);
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 6px 3px 7px 4px;
+  text-align: left;
+  transform: rotate(-1.5deg);
+}
+.wifi-tape { top: -11px; left: 18px; width: 52px; height: 18px; transform: rotate(5deg); }
+.wifi-doodle { width: 30px; flex: none; fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
+.wifi-doodle circle { fill: var(--red); stroke: none; }
+.wifi-text small { display: block; font-size: .75rem; color: var(--ink-soft); line-height: 1.2; }
+.wifi-text b { display: block; font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.1rem; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.wifi-hint { display: block; margin-top: 2px; font-size: .7rem; line-height: 1.5; color: var(--ink-soft); }
