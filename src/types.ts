@@ -37,6 +37,18 @@ export type WifiData = {
   jpHint: string
 }
 
+// Postmark on the envelope. partyDate is the Tokyo calendar date, YYYY-MM-DD.
+export type CountdownData = {
+  partyDate: string
+  daysToGo: string // "18 days to go"
+  dayToGo: string // "1 day to go"
+  jpDaysToGo: string // {n} is replaced with the number
+  today: string
+  jpToday: string
+  after: string // shown once the party is over
+  jpAfter: string
+}
+
 export type FooterData = {
   signature: string
   thanks: string
@@ -70,6 +82,7 @@ export type Menu = {
   choose: ChooseData
   location: LocationData
   wifi: WifiData
+  countdown: CountdownData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData

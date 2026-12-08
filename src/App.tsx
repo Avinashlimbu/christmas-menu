@@ -28,7 +28,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('envelope')
 
   if (screen === 'envelope') {
-    return <Envelope {...menu.envelope} title={menu.header.title} onOpen={() => setScreen('note')} />
+    return <Envelope {...menu.envelope} title={menu.header.title} countdown={menu.countdown} onOpen={() => setScreen('note')} />
   }
   if (screen === 'note') return <Note {...menu.note} onNext={() => setScreen('choose')} />
   if (screen === 'choose') return <Choose {...menu.choose} onPick={setScreen} />

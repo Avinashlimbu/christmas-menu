@@ -203,6 +203,33 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 }
 .is-opening .env-seal { opacity: 0; transform: rotate(-24deg) scale(.8); }
 
+/* Countdown postmark: a slightly crooked rubber stamp in red ink, top-right corner */
+.postmark {
+  position: absolute; z-index: 5; right: -14px; top: -26px;
+  display: flex; align-items: center;
+  color: var(--red);
+  transform: rotate(9deg);
+  pointer-events: none; /* taps go through to the envelope */
+  transition: opacity .3s ease;
+}
+.is-opening .postmark { opacity: 0; }
+.envelope .postmark-waves { position: static; width: 44px; height: 30px; margin-right: -4px; } /* undo the envelope's layer rule */
+.postmark-waves path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.envelope .postmark-waves path { stroke: var(--red); } /* beat the envelope's ink stroke rule */
+.postmark-ring {
+  width: 78px; height: 78px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2.5px solid currentColor; outline: 1.5px solid currentColor; outline-offset: 2px;
+  border-radius: 50% 47% 52% 49% / 49% 52% 47% 50%; /* hand-cut, not a perfect circle */
+  background: var(--paper);
+  line-height: 1.05; text-align: center;
+}
+.postmark-ring b { font-family: "Caveat Brush", cursive; font-weight: 400; font-size: 1.9rem; line-height: .9; }
+.postmark-ring span { font-family: "Patrick Hand", cursive; font-size: .78rem; }
+.postmark-ring small { font-family: "Klee One", serif; font-size: .62rem; font-weight: 600; }
+.postmark-ring.no-number span { font-size: 1.15rem; } /* "Today!" fills the ring when there is no number */
+.postmark-ring.no-number small { font-size: .72rem; }
+
 /* The menu card settles in after the envelope fades */
 .card { animation: card-in .6s ease-out; }
 @keyframes card-in { from { opacity: 0; transform: translateY(12px); } }

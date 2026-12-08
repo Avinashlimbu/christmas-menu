@@ -28,6 +28,16 @@
     "hint": "scan the card on the fridge",
     "jpHint": "冷蔵庫のQRコードでつながります"
   },
+  "countdown": {
+    "partyDate": "2026-12-26",
+    "daysToGo": "days to go",
+    "dayToGo": "day to go",
+    "jpDaysToGo": "あと{n}日",
+    "today": "Today!",
+    "jpToday": "今日です",
+    "after": "Thank you",
+    "jpAfter": "ありがとう"
+  },
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",
