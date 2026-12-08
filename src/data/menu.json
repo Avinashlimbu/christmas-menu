@@ -21,6 +21,11 @@
         {
           "name": "Smoked Salmon Toast",
           "description": "カリッと焼いたパンに、サーモンとディルクリームをのせました。"
+        },
+        {
+          "name": "Choila",
+          "description": "スパイスをもみこんだ鶏肉を、香ばしく焼きました。ネパールのお祝いの味です。",
+          "tag": "ピリ辛"
         }
       ]
     },
