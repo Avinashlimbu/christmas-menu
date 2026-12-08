@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Source for public/og-image.png, the picture shown when the link is shared (LINE, iMessage...).
+     Remake it with: npm run og-image -->
+<html lang="ja"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Klee+One:wght@600&family=Patrick+Hand&display=swap" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f6efe2; color: #3a2a1f; display: grid; place-items: center; font-family: "Patrick Hand", cursive; }
+  .card { position: relative; width: 1040px; height: 500px; border: 4px solid #3a2a1f; border-radius: 14px 22px 12px 26px / 24px 12px 22px 14px;
+          transform: rotate(-1.2deg); display: grid; place-items: center; text-align: center; }
+  .tape { position: absolute; width: 170px; height: 40px; opacity: .9; }
+  .t1 { top: -20px; left: 60px; transform: rotate(-6deg); background: repeating-linear-gradient(90deg, #d6452f 0 14px, #e0604c 14px 28px); }
+  .t2 { bottom: -18px; right: 70px; transform: rotate(4deg); background-color: #e3a82b;
+        background-image: radial-gradient(#f6efe2 2.2px, transparent 2.5px); background-size: 13px 13px; }
+  .date { font-size: 38px; color: #6b5646; }
+  h1 { font-family: "Caveat Brush", cursive; font-weight: 400; font-size: 150px; line-height: .95; color: #d6452f; }
+  h1 span { color: #2e6a4e; }
+  .jp { font-family: "Klee One", serif; font-weight: 600; font-size: 52px; margin-top: 14px; }
+  .from { font-size: 34px; color: #6b5646; margin-top: 18px; }
+  .seal { position: absolute; right: 40px; top: 24px; width: 120px; height: 120px; border-radius: 50%; background: #d6452f;
+          border: 5px solid #b23a26; color: #f6efe2; display: grid; place-items: center; transform: rotate(12deg);
+          font-family: "Caveat Brush", cursive; font-size: 46px; }
+  svg { position: absolute; }
+</style></head>
+<body>
+  <div class="card">
+    <div class="tape t1"></div><div class="tape t2"></div>
+    <svg style="left:50px; bottom:40px" width="140" height="140" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 56 C24 40 36 26 54 8" stroke="#3a2a1f" stroke-width="2" />
+      <path d="M20 44 l-9 -4 M20 44 l3 -9 M30 33 l-9 -5 M30 33 l3 -10 M40 22 l-8 -5 M40 22 l4 -9" stroke="#2e6a4e" stroke-width="3" />
+      <circle cx="50" cy="16" r="4" fill="#d6452f" /><circle cx="44" cy="12" r="3.4" fill="#d6452f" />
+    </svg>
+    <svg style="left:90px; top:70px" width="70" height="70" viewBox="0 0 40 40" fill="none" stroke="#e3a82b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4 L24 16 L37 16 L26 24 L30 36 L20 28 L9 36 L13 24 L3 15 L16 16 Z" />
+    </svg>
+    <div class="seal">A&amp;M</div>
+    <div>
+      <p class="date">Sat · Dec 26 · from 12:00</p>
+      <h1>Christmas <span>Lunch</span></h1>
+      <p class="jp">クリスマスのおしながき</p>
+      <p class="from">with love, Avi &amp; Maiha</p>
+    </div>
+  </div>
+</body></html>
