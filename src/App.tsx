@@ -38,7 +38,7 @@ export default function App() {
     </button>
   )
 
-  if (screen === 'gallery') return <><Gallery />{back}</>
+  if (screen === 'gallery') return <><Gallery title={menu.choose.gallery.label} jp={menu.choose.gallery.jp} />{back}</>
 
   return (
     <main className="card">

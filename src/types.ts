@@ -66,3 +66,10 @@ export type Menu = {
   courses: CourseData[]
   footer: FooterData
 }
+
+// One entry in src/data/photos.json (written by the photo-prep subagent).
+export type PhotoData = {
+  file: string // e.g. photos/2024/2024-01.jpg, relative to public/
+  year: number
+  caption: string // optional, "" shows "Christmas 2024"
+}

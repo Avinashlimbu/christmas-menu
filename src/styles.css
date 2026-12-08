@@ -240,15 +240,70 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .pick-gallery { background: var(--pine); transform: rotate(2deg); }
 .pick:active { transform: rotate(0deg); }
 
-.gallery-soon { text-align: center; padding-top: 120px; }
-.gallery-soon p { font-family: "Klee One", serif; margin-top: 12px; }
+/* Photo gallery: polaroids taped in a row, swiped sideways */
+.gallery { text-align: center; }
+.gallery-jp { font-family: "Klee One", serif; font-size: .95rem; }
+.year-tabs { display: flex; justify-content: center; gap: 10px; margin: 18px 0 6px; }
+.year-tabs button {
+  font-family: "Patrick Hand", cursive; font-size: 1.25rem; padding: 2px 18px;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); cursor: pointer;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.year-tabs button:first-child { transform: rotate(-2deg); }
+.year-tabs button:last-child { transform: rotate(1.5deg); }
+.year-tabs button.on { background: var(--red); color: var(--paper); }
+.strip {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 -22px; scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.polaroid {
+  position: relative; flex: 0 0 100%; scroll-snap-align: center;
+  padding: 34px 0 10px;
+}
+.polaroid > button, .polaroid.big {
+  display: block; width: 78%; margin: 0 auto; padding: 10px 10px 0;
+  background: #fffdf8; border: 1px solid #d8ccb6; cursor: zoom-in; font: inherit;
+  box-shadow: 2px 3px 0 rgba(58, 42, 31, .15); /* flat offset shadow, like paper on paper */
+}
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #e9dfcd; }
+.polaroid .caption {
+  display: block; padding: 8px 4px 12px;
+  font-family: "Klee One", serif; font-weight: 600; font-size: 1rem; color: var(--ink);
+}
+.polaroid .tape { top: 22px; left: 50%; margin-left: -40px; width: 80px; height: 24px; z-index: 1; }
+.polaroid.tilt0 > button { transform: rotate(-2deg); }
+.polaroid.tilt1 > button { transform: rotate(1.5deg); }
+.polaroid.tilt2 > button { transform: rotate(-.8deg); }
+.polaroid.tilt0 .tape { transform: rotate(4deg); }
+.polaroid.tilt1 .tape { transform: rotate(-5deg); }
+.polaroid.tilt2 .tape { transform: rotate(-1deg); }
+.count { font-family: "Patrick Hand", cursive; font-size: 1.1rem; color: var(--ink-soft); }
+.count button {
+  font: inherit; font-size: 1.5rem; line-height: 1; color: var(--ink); cursor: pointer;
+  background: none; border: 0; padding: 4px 16px; /* big enough to tap */
+}
+.count button:disabled { opacity: .25; cursor: default; }
+
+/* Tap a polaroid: it sits bigger on a dimmed table. Tap anywhere to put it back. */
+.lightbox {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(58, 42, 31, .82); border: 0; padding: 16px; cursor: zoom-out;
+}
+.polaroid.big { flex: none; width: min(420px, 92vw); padding: 10px; transform: rotate(-1deg); cursor: zoom-out; }
+.polaroid.big img { aspect-ratio: auto; max-height: 62vh; object-fit: contain; }
+.polaroid.big .caption { padding: 8px 0 2px; }
+.lightbox { animation: card-in .3s ease-out; }
+.lightbox .count, .lightbox .count button { color: var(--paper); }
+.lightbox-hint { font-family: "Patrick Hand", cursive; color: var(--paper); font-size: 1rem; }
 
 /* Calm "pop": a short rise and settle, nothing bouncy */
 .pop-in { animation: pop-in .5s ease-out; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(16px) rotate(-4deg) scale(.96); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .pop-in { animation: none; }
+  .card, .pop-in, .lightbox { animation: none; }
   .env-screen, .env-screen * { transition: none !important; }
 }
 
