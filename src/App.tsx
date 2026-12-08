@@ -12,6 +12,7 @@ import Note from './components/Note'
 import Choose from './components/Choose'
 import Gallery from './components/Gallery'
 import { Divider, Sprig, Star } from './components/Doodles'
+import { useHearts } from './hearts'
 
 const menu = menuJson as Menu
 
@@ -23,9 +24,14 @@ const firstNumbers = menu.courses.reduce<number[]>(
   [],
 )
 
+const dishIds = new Set(menu.courses.flatMap((c) => c.dishes.map((d) => d.id)))
+
 export default function App() {
   // Which screen is showing. Guests go envelope → note → choose, then menu or gallery.
   const [screen, setScreen] = useState<Screen>('envelope')
+  const { hearted, toggle } = useHearts()
+  // Count only dishes still on the menu (an old id from a removed dish doesn't count).
+  const favorites = [...hearted].filter((id) => dishIds.has(id)).length
 
   if (screen === 'envelope') {
     return <Envelope {...menu.envelope} title={menu.header.title} countdown={menu.countdown} onOpen={() => setScreen('note')} />
@@ -55,8 +61,23 @@ export default function App() {
       <Divider fancy />
 
       {menu.courses.map((course, i) => (
-        <Course key={course.name} course={course} index={i} firstNumber={firstNumbers[i]} />
+        <Course
+          key={course.name}
+          course={course}
+          index={i}
+          firstNumber={firstNumbers[i]}
+          hearted={hearted}
+          onHeart={toggle}
+          heartLabel={menu.hearts.label}
+        />
       ))}
+
+      {favorites > 0 && (
+        <p className="fav-count">
+          {menu.hearts.count.replace('{n}', String(favorites))}
+          <small lang="ja">{menu.hearts.jpCount.replace('{n}', String(favorites))}</small>
+        </p>
+      )}
 
       <Divider />
       <Footer {...menu.footer} />

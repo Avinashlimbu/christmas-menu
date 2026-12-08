@@ -52,16 +52,19 @@
       "icon": "momo",
       "dishes": [
         {
+          "id": "chicken-momo",
           "name": "Chicken Momo",
           "description": "ネパールの蒸し餃子です。トマトとごまのアチャールをつけてどうぞ。",
           "tag": "ネパール",
           "highlight": true
         },
         {
+          "id": "smoked-salmon-toast",
           "name": "Smoked Salmon Toast",
           "description": "カリッと焼いたパンに、サーモンとディルクリームをのせました。"
         },
         {
+          "id": "choila",
           "name": "Choila",
           "description": "スパイスをもみこんだ鶏肉を、香ばしく焼きました。ネパールのお祝いの味です。",
           "tag": "ピリ辛"
@@ -75,11 +78,13 @@
       "note": "おかわりは自由です。苦手なものがあれば、気軽に教えてくださいね。",
       "dishes": [
         {
+          "id": "roast-chicken",
           "name": "Roast Chicken",
           "description": "ハーブとレモンでじっくり焼きました。皮はパリッと、中はしっとりです。",
           "highlight": true
         },
         {
+          "id": "dal-bhat",
           "name": "Dal Bhat",
           "description": "やさしいスパイスの豆カレーとごはん。ネパールの家庭の味です。",
           "tag": "ベジ"
@@ -92,17 +97,24 @@
       "icon": "cake",
       "dishes": [
         {
+          "id": "strawberry-shortcake",
           "name": "Strawberry Shortcake",
           "description": "日本のクリスマスといえばこれ。ふわふわのスポンジにいちごをたっぷり。",
           "highlight": true
         },
         {
+          "id": "masala-chai",
           "name": "Masala Chai",
           "description": "シナモンとカルダモンの香るミルクティーです。あたたまりますよ。"
         }
       ]
     }
   ],
+  "hearts": {
+    "label": "favorite",
+    "count": "your favorites: {n}",
+    "jpCount": "お気に入り {n}品"
+  },
   "footer": {
     "signature": "With love, Avi & Maiha",
     "thanks": "素敵なクリスマスを。メリークリスマス！"

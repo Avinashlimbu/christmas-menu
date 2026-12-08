@@ -9,9 +9,12 @@ type Props = {
   course: CourseData
   index: number // position in the menu, picks the tab color
   firstNumber: number // dish numbers continue across courses
+  hearted: Set<string>
+  onHeart: (id: string) => void
+  heartLabel: string
 }
 
-export default function Course({ course, index, firstNumber }: Props) {
+export default function Course({ course, index, firstNumber, hearted, onHeart, heartLabel }: Props) {
   return (
     <>
       <section className="course">
@@ -23,7 +26,14 @@ export default function Course({ course, index, firstNumber }: Props) {
           </h2>
         </div>
         {course.dishes.map((dish, i) => (
-          <Dish key={dish.name} number={firstNumber + i} {...dish} />
+          <Dish
+            key={dish.id}
+            number={firstNumber + i}
+            {...dish}
+            hearted={hearted.has(dish.id)}
+            onHeart={onHeart}
+            heartLabel={heartLabel}
+          />
         ))}
       </section>
 

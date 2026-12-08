@@ -32,7 +32,9 @@ and optionally an `icon`, which must be one of `momo`, `roast`, `cake`).
 
 ## 4. Edit menu.json
 - Append the dish to the end of the course's `dishes` array, unless Avi says where
-- Keep the existing 2-space formatting and field order: `name`, `description`, `tag`, `highlight`
+- Give it an `id`: the English name in lowercase kebab-case (`Chicken Momo` → `chicken-momo`).
+  It must be unique, and never change it later: guests' saved hearts are keyed by it.
+- Keep the existing 2-space formatting and field order: `id`, `name`, `description`, `tag`, `highlight`
 - Don't add a dish whose name is already in the menu. Point out the duplicate instead.
 
 ## 5. Check and report

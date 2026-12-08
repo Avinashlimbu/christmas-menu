@@ -71,3 +71,13 @@ export function CourseIcon({ name }: { name: NonNullable<CourseData['icon']> }) 
     </svg>
   )
 }
+
+// Wobbly pencil heart for favorites. Fill and color come from CSS (.heart).
+export function Heart() {
+  return (
+    <svg viewBox="0 0 32 32" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16.2 27.4C14.6 25.8 5 19.9 4.4 12.9 4 8.7 6.9 5.5 10.5 5.7c2.7.2 4.5 2.1 5.5 4.3 1.1-2.4 3.3-4.4 6.2-4.2 3.6.3 5.8 3.6 5.3 7.3-.9 6.6-9.8 12.5-11.3 14.3z" />
+      <path className="heart-shine" d="M8.6 11.2c.3-1.5 1.3-2.4 2.6-2.6" />
+    </svg>
+  )
+}
