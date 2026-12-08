@@ -2,6 +2,7 @@ import { useState } from 'react'
 import menuJson from './data/menu.json'
 import type { Menu } from './types'
 import Header from './components/Header'
+import Location from './components/Location'
 import Course from './components/Course'
 import Footer from './components/Footer'
 import MusicToggle from './components/MusicToggle'
@@ -46,7 +47,9 @@ export default function App() {
       <Sprig />
       <Star />
 
-      <Header {...menu.header} />
+      <Header {...menu.header}>
+        <Location {...menu.location} />
+      </Header>
       <Divider fancy />
 
       {menu.courses.map((course, i) => (

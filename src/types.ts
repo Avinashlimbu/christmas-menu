@@ -22,6 +22,14 @@ export type HeaderData = {
   hello: string
 }
 
+export type LocationData = {
+  name: string
+  jp: string
+  hint: string
+  jpHint: string
+  mapsUrl: string
+}
+
 export type FooterData = {
   signature: string
   thanks: string
@@ -53,6 +61,7 @@ export type Menu = {
   envelope: EnvelopeData
   note: NoteData
   choose: ChooseData
+  location: LocationData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData
