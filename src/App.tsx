@@ -1,25 +1,37 @@
-// Placeholder for step 3. Real dishes move to src/data/menu.json in step 4.
+import menuJson from './data/menu.json'
+import type { Menu } from './types'
+import Header from './components/Header'
+import Course from './components/Course'
+import Footer from './components/Footer'
+import MusicToggle from './components/MusicToggle'
+import { Divider, Sprig, Star } from './components/Doodles'
+
+const menu = menuJson as Menu
+
+// Dish numbers run 1, 2, 3… across the whole menu, so each course starts where the last ended.
+const firstNumbers = menu.courses.reduce<number[]>(
+  (starts, _course, i) => [...starts, i === 0 ? 1 : starts[i - 1] + menu.courses[i - 1].dishes.length],
+  [],
+)
+
 export default function App() {
   return (
     <main className="card">
-      <header className="header">
-        <p className="date">Saturday, December 26, 2026 · 12:00</p>
-        <h1>Christmas Menu</h1>
-        <p className="jp-title">クリスマスのおしながき</p>
-      </header>
+      <div className="tape red t1" />
+      <div className="tape mustard t2" />
+      <Sprig />
+      <Star />
 
-      <section className="course">
-        <h2>Starters</h2>
-        <article className="dish">
-          <h3>Sample dish</h3>
-          <p>ここに料理の説明が入ります。どうぞお楽しみください。</p>
-        </article>
-      </section>
+      <Header {...menu.header} />
+      <Divider fancy />
 
-      <footer className="footer">
-        <p className="signature">With love, Avi &amp; Maiha</p>
-        <p>来てくださって、ありがとうございます。</p>
-      </footer>
+      {menu.courses.map((course, i) => (
+        <Course key={course.name} course={course} index={i} firstNumber={firstNumbers[i]} />
+      ))}
+
+      <Divider />
+      <Footer {...menu.footer} />
+      <MusicToggle />
     </main>
   )
 }
