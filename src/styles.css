@@ -135,7 +135,7 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .footer { text-align: center; margin-top: 34px; }
 .signature { font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--pine); transform: rotate(-3deg); }
 .footer p:last-child { font-family: "Klee One", serif; font-size: .95rem; margin-top: 6px; }
-.music {
+.music, .back {
   position: fixed; right: 14px; bottom: 14px;
   font-family: "Patrick Hand", cursive; font-size: .95rem;
   background: var(--paper); color: var(--ink);
@@ -143,7 +143,8 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
   border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   padding: 2px 12px; cursor: pointer;
 }
-.music:active { transform: rotate(-3deg); } /* the one gentle touch */
+.music:active, .back:active { transform: rotate(-3deg); } /* the one gentle touch */
+.back { right: auto; left: 14px; }
 
 /* Envelope intro. Layers, back to front: back, letter, front pocket, flap, seal. */
 .env-screen {
@@ -206,7 +207,47 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .card { animation: card-in .6s ease-out; }
 @keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
 
+/* Welcome note: a small taped card that pops out of the envelope */
+.note-screen, .choose-screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  padding: 24px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.welcome-note {
+  position: relative; width: min(320px, 86vw);
+  padding: 34px 24px 22px;
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  transform: rotate(-2deg);
+  text-align: center;
+}
+.welcome-note .tape { top: -13px; left: 50%; margin-left: -50px; width: 100px; }
+.welcome-en { font-family: "Caveat Brush", cursive; font-size: 1.7rem; line-height: 1.2; color: var(--red); }
+.welcome-jp { font-family: "Klee One", serif; font-size: .95rem; margin-top: 12px; }
+.welcome-from { font-family: "Patrick Hand", cursive; font-size: 1.15rem; color: var(--pine); margin-top: 14px; text-align: right; }
+
+/* Choose: two paper tags tilted opposite ways */
+.choose-screen { cursor: default; }
+.choose-title { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.5rem; text-align: center; }
+.pick {
+  width: min(260px, 76vw); padding: 18px 16px;
+  font-family: "Caveat Brush", cursive; font-size: 2.2rem; line-height: 1.1;
+  color: var(--paper); border: 2px solid var(--ink); cursor: pointer;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* wobbly hand-drawn box */
+}
+.pick small { display: block; font-family: "Klee One", serif; font-size: .95rem; margin-top: 4px; }
+.pick-menu { background: var(--red); transform: rotate(-3deg); }
+.pick-gallery { background: var(--pine); transform: rotate(2deg); }
+.pick:active { transform: rotate(0deg); }
+
+.gallery-soon { text-align: center; padding-top: 120px; }
+.gallery-soon p { font-family: "Klee One", serif; margin-top: 12px; }
+
+/* Calm "pop": a short rise and settle, nothing bouncy */
+.pop-in { animation: pop-in .5s ease-out; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) rotate(-4deg) scale(.96); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .card { animation: none; }
+  .card, .pop-in { animation: none; }
   .env-screen, .env-screen * { transition: none !important; }
 }

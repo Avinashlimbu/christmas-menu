@@ -6,9 +6,14 @@ import Course from './components/Course'
 import Footer from './components/Footer'
 import MusicToggle from './components/MusicToggle'
 import Envelope from './components/Envelope'
+import Note from './components/Note'
+import Choose from './components/Choose'
+import Gallery from './components/Gallery'
 import { Divider, Sprig, Star } from './components/Doodles'
 
 const menu = menuJson as Menu
+
+type Screen = 'envelope' | 'note' | 'choose' | 'menu' | 'gallery'
 
 // Dish numbers run 1, 2, 3… across the whole menu, so each course starts where the last ended.
 const firstNumbers = menu.courses.reduce<number[]>(
@@ -17,12 +22,22 @@ const firstNumbers = menu.courses.reduce<number[]>(
 )
 
 export default function App() {
-  // Guests see the envelope first; once it has opened, the menu card takes its place.
-  const [opened, setOpened] = useState(false)
+  // Which screen is showing. Guests go envelope → note → choose, then menu or gallery.
+  const [screen, setScreen] = useState<Screen>('envelope')
 
-  if (!opened) {
-    return <Envelope {...menu.envelope} title={menu.header.title} onOpen={() => setOpened(true)} />
+  if (screen === 'envelope') {
+    return <Envelope {...menu.envelope} title={menu.header.title} onOpen={() => setScreen('note')} />
   }
+  if (screen === 'note') return <Note {...menu.note} onNext={() => setScreen('choose')} />
+  if (screen === 'choose') return <Choose {...menu.choose} onPick={setScreen} />
+
+  const back = (
+    <button className="back" type="button" onClick={() => setScreen('choose')}>
+      ← back
+    </button>
+  )
+
+  if (screen === 'gallery') return <><Gallery />{back}</>
 
   return (
     <main className="card">
@@ -41,6 +56,7 @@ export default function App() {
       <Divider />
       <Footer {...menu.footer} />
       <MusicToggle />
+      {back}
     </main>
   )
 }

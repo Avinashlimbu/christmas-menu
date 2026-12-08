@@ -5,6 +5,17 @@
     "jpHint": "タップしてひらいてね",
     "seal": "A&M"
   },
+  "note": {
+    "message": "Thank you for coming. We are so happy you're here!",
+    "jpMessage": "来てくださって本当にありがとうございます。今日はゆっくり楽しんでくださいね。",
+    "from": "Avi & Maiha",
+    "hint": "tap to continue"
+  },
+  "choose": {
+    "title": "What would you like to see?",
+    "menu": { "label": "The Menu", "jp": "おしながき" },
+    "gallery": { "label": "Photos", "jp": "2024・2025の写真" }
+  },
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",

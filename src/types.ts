@@ -34,8 +34,25 @@ export type EnvelopeData = {
   seal: string // initials on the wax seal
 }
 
+export type NoteData = {
+  message: string // English
+  jpMessage: string
+  from: string
+  hint: string // "tap to continue"
+}
+
+type ChoiceData = { label: string; jp: string }
+
+export type ChooseData = {
+  title: string
+  menu: ChoiceData
+  gallery: ChoiceData
+}
+
 export type Menu = {
   envelope: EnvelopeData
+  note: NoteData
+  choose: ChooseData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData
