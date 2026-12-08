@@ -144,3 +144,69 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
   padding: 2px 12px; cursor: pointer;
 }
 .music:active { transform: rotate(-3deg); } /* the one gentle touch */
+
+/* Envelope intro. Layers, back to front: back, letter, front pocket, flap, seal. */
+.env-screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  padding: 24px;
+  transition: opacity .5s ease 1.5s; /* fades last, after the card has slid up */
+}
+.env-screen.is-opening { opacity: 0; }
+.env-to { font-family: "Caveat Brush", cursive; font-size: 2.2rem; color: var(--pine); transform: rotate(-3deg); }
+.env-hint { font-family: "Patrick Hand", cursive; font-size: 1.2rem; text-align: center; line-height: 1.3; }
+.env-hint small { display: block; font-family: "Klee One", serif; font-size: .85rem; color: var(--ink-soft); }
+
+.envelope {
+  position: relative;
+  width: min(300px, 82vw); aspect-ratio: 3 / 2;
+  border: 0; padding: 0; background: none; cursor: pointer;
+  perspective: 900px; /* gives the flap real depth when it folds back */
+  transform: rotate(-2deg);
+}
+.envelope svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.envelope svg path, .envelope svg rect { stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.env-back { z-index: 1; height: 100%; }
+.env-back rect { fill: #e6d3b3; }
+.env-front { z-index: 3; height: 100%; }
+.env-front path { fill: #f1e4cc; }
+.env-front .env-fold { fill: none; stroke-width: 1.4; opacity: .6; }
+
+.env-letter {
+  position: absolute; z-index: 2; left: 8%; right: 8%; top: 6%; height: 86%;
+  background: var(--paper); border: 1.5px solid var(--ink-soft);
+  font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--red);
+  display: flex; justify-content: center; padding-top: 6px;
+  transition: transform .7s ease-out .65s;
+}
+.is-opening .env-letter { transform: translateY(-58%); }
+
+.env-flap {
+  z-index: 4; height: 56%;
+  transform-origin: top;
+  /* z-index jumps behind the letter halfway through the fold, so the card can slide out in front */
+  transition: transform .7s ease-in-out .15s, z-index 0s linear .5s;
+}
+.env-flap path { fill: #efdfc4; }
+.is-opening .env-flap { transform: rotateX(180deg); z-index: 0; }
+
+.env-seal {
+  position: absolute; z-index: 5; left: 50%; top: 56%;
+  width: 58px; height: 58px; margin: -29px 0 0 -29px;
+  display: grid; place-items: center;
+  background: var(--red); border: 3px solid #b23a26;
+  border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; /* lumpy, like real wax */
+  font-family: "Caveat Brush", cursive; font-size: 1.25rem; color: var(--paper);
+  transform: rotate(-10deg);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.is-opening .env-seal { opacity: 0; transform: rotate(-24deg) scale(.8); }
+
+/* The menu card settles in after the envelope fades */
+.card { animation: card-in .6s ease-out; }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  .env-screen, .env-screen * { transition: none !important; }
+}

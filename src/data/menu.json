@@ -1,4 +1,10 @@
 {
+  "envelope": {
+    "to": "For you",
+    "hint": "tap to open",
+    "jpHint": "タップしてひらいてね",
+    "seal": "A&M"
+  },
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",

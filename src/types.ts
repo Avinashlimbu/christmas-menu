@@ -27,7 +27,15 @@ export type FooterData = {
   thanks: string
 }
 
+export type EnvelopeData = {
+  to: string // written on the envelope
+  hint: string // "tap to open"
+  jpHint: string
+  seal: string // initials on the wax seal
+}
+
 export type Menu = {
+  envelope: EnvelopeData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData

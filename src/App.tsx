@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import menuJson from './data/menu.json'
 import type { Menu } from './types'
 import Header from './components/Header'
 import Course from './components/Course'
 import Footer from './components/Footer'
 import MusicToggle from './components/MusicToggle'
+import Envelope from './components/Envelope'
 import { Divider, Sprig, Star } from './components/Doodles'
 
 const menu = menuJson as Menu
@@ -15,6 +17,13 @@ const firstNumbers = menu.courses.reduce<number[]>(
 )
 
 export default function App() {
+  // Guests see the envelope first; once it has opened, the menu card takes its place.
+  const [opened, setOpened] = useState(false)
+
+  if (!opened) {
+    return <Envelope {...menu.envelope} title={menu.header.title} onOpen={() => setOpened(true)} />
+  }
+
   return (
     <main className="card">
       <div className="tape red t1" />
