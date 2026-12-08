@@ -22,6 +22,14 @@ export type HeaderData = {
   hello: string
 }
 
+export type LocationData = {
+  name: string
+  jp: string
+  hint: string
+  jpHint: string
+  mapsUrl: string
+}
+
 export type FooterData = {
   signature: string
   thanks: string
@@ -53,7 +61,15 @@ export type Menu = {
   envelope: EnvelopeData
   note: NoteData
   choose: ChooseData
+  location: LocationData
   header: HeaderData
   courses: CourseData[]
   footer: FooterData
+}
+
+// One entry in src/data/photos.json (written by the photo-prep subagent).
+export type PhotoData = {
+  file: string // e.g. photos/2024/2024-01.jpg, relative to public/
+  year: number
+  caption: string // optional, "" shows "Christmas 2024"
 }

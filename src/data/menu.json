@@ -16,6 +16,13 @@
     "menu": { "label": "The Menu", "jp": "おしながき" },
     "gallery": { "label": "Photos", "jp": "2024・2025の写真" }
   },
+  "location": {
+    "name": "Minami Urawa",
+    "jp": "南浦和",
+    "hint": "tap for the map",
+    "jpHint": "タップで地図がひらきます",
+    "mapsUrl": "https://maps.app.goo.gl/KUWGhpEwyHZx6QMr9"
+  },
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",
