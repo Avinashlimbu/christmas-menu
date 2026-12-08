@@ -23,6 +23,11 @@
     "jpHint": "タップで地図がひらきます",
     "mapsUrl": "https://maps.app.goo.gl/KUWGhpEwyHZx6QMr9"
   },
+  "wifi": {
+    "network": "Virus 5.0GHz",
+    "hint": "scan the card on the fridge",
+    "jpHint": "冷蔵庫のQRコードでつながります"
+  },
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",

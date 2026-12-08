@@ -2,3 +2,6 @@ node_modules/
 dist/
 .DS_Store
 public/pictures/
+
+# Wi-Fi QR card holds the home password: never commit or deploy it
+*.local.*

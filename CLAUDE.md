@@ -39,7 +39,7 @@ bouncing icons, icon libraries as decoration, generic card grids, dark mode with
 3. **Location:** hand-drawn map card with address; tap opens Google Maps.
 4. **Photo gallery 2024 / 2025:** taped polaroids, year tabs, swipe, tap to enlarge.
    Photos compressed (~200 KB each) before committing.
-5. **Wi-Fi card:** tap to copy the password.
+5. **Wi-Fi card:** network name only on the site. The password is never in the repo: `npm run wifi-card` asks for it and makes a gitignored printable QR card (`wifi-card.local.html`) for the fridge.
 6. **Countdown:** "N days to go" before Dec 26; shows the menu on the day.
 7. **Hearts:** tap to heart favorite dishes; saved in `localStorage` only.
 
