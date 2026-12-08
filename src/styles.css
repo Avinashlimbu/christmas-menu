@@ -251,3 +251,51 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
   .card, .pop-in { animation: none; }
   .env-screen, .env-screen * { transition: none !important; }
 }
+
+/* Santa's sleigh: a fixed layer over everything that never catches taps.
+   Only the sleigh itself can be tapped. JS moves it along a wave (see Sleigh.tsx). */
+.sky { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.sleigh {
+  position: absolute; left: 0; top: 0;
+  transform: translate(-300px, 0);
+  pointer-events: auto; cursor: pointer; touch-action: manipulation;
+  padding: 14px; margin: -14px; /* a bigger, invisible tap area: easier to catch with a thumb */
+  -webkit-tap-highlight-color: transparent;
+}
+.sleigh svg { display: block; overflow: visible; }
+.sleigh .pencil { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sleigh .pencil.thin { stroke-width: 1; }
+.sleigh .antler { fill: none; stroke: var(--mustard); stroke-width: 1.8; stroke-linecap: round; }
+.sleigh .trim { fill: none; stroke: var(--mustard); stroke-width: 2; }
+.sleigh .deer, .sleigh .red, .sleigh .mustard, .sleigh .paper { stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.sleigh .deer { fill: #8a5b3c; }
+.sleigh .red { fill: var(--red); }
+.sleigh .mustard { fill: var(--mustard); }
+.sleigh .paper { fill: var(--paper); }
+.sleigh .ink-dot { fill: var(--ink); }
+
+/* Presents Santa drops when you tap the sleigh: they tumble down and off the page */
+.gift { position: absolute; animation: gift-fall 2.6s ease-in forwards; }
+.gift .box { stroke: var(--ink); stroke-width: 1.3; }
+.gift.red .box { fill: var(--red); }
+.gift.pine .box { fill: var(--pine); }
+.gift.mustard .box { fill: var(--mustard); }
+.gift .ribbon { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; }
+.gift.mustard .ribbon { stroke: var(--red); }
+@keyframes gift-fall {
+  from { transform: translateY(0) rotate(0); }
+  to   { transform: translateY(105vh) rotate(200deg); }
+}
+
+/* "Ho ho ho!" in pencil handwriting: floats up a little and fades */
+.hoho {
+  position: absolute; white-space: nowrap;
+  font-family: "Caveat Brush", cursive; font-size: 1.3rem; color: var(--red);
+  animation: hoho 1.4s ease-out forwards;
+}
+@keyframes hoho {
+  from { opacity: 0; transform: translateY(6px) rotate(-6deg); }
+  20%  { opacity: 1; }
+  to   { opacity: 0; transform: translateY(-14px) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .sky { display: none; } }
