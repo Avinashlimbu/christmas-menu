@@ -19,7 +19,7 @@ Feel: a homemade card someone drew for you. Warm, cozy, slightly imperfect on pu
   Latin font for EN) and a clean, readable font for descriptions (e.g. Zen Kaku Gothic New)
 - **Details:** small pencil-sketch doodles (SVG), washi-tape accents, slightly rotated
   elements, hand-drawn dividers instead of straight lines
-- **Motion:** calm and paper-like. Slow paper-cut snowflakes and the envelope opening are OK;
+- **Motion:** calm and paper-like. The slow sleigh flyover and the envelope opening are OK;
   respect `prefers-reduced-motion`. Nothing bouncy or flashy.
 
 ### Never (the "AI look")
@@ -35,7 +35,7 @@ bouncing icons, icon libraries as decoration, generic card grids, dark mode with
 
 ## Features (build one at a time, in this order)
 1. **Envelope intro:** closed envelope with wax seal; tap to open into the menu.
-2. **Snowflakes:** slow paper-cut flakes; tapping adds a few.
+2. **Santa sleigh:** hand-drawn sleigh and two reindeer glide across now and then; a tap sends it off.
 3. **Location:** hand-drawn map card with address; tap opens Google Maps.
 4. **Photo gallery 2024 / 2025:** taped polaroids, year tabs, swipe, tap to enlarge.
    Photos compressed (~200 KB each) before committing.
