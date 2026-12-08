@@ -90,7 +90,7 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .course h2.tab-red     { background: var(--red); transform: rotate(1.2deg); }
 .course h2.tab-mustard { background: var(--mustard); color: var(--ink); transform: rotate(-.8deg); }
 
-.dish { display: grid; grid-template-columns: 30px 1fr; gap: 0 10px; padding: 12px 0; }
+.dish { display: grid; grid-template-columns: 30px 1fr 44px; gap: 0 6px; padding: 12px 0; }
 .dish + .dish { border-top: 2px dashed rgba(58,42,31,.25); }
 .num {
   font-family: "Caveat Brush", cursive;
@@ -325,12 +325,34 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .lightbox .count, .lightbox .count button { color: var(--paper); }
 .lightbox-hint { font-family: "Patrick Hand", cursive; color: var(--paper); font-size: 1rem; }
 
+/* Hearts: a pencil outline that fills with riso red. 44px tap area for thumbs. */
+.heart {
+  width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 9px;
+  background: none; border: 0; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.heart svg { display: block; width: 100%; height: 100%; transform: rotate(-6deg); overflow: visible; }
+.heart path { fill: none; stroke: var(--ink-soft); stroke-width: 2.2; transition: fill .2s, stroke .2s; }
+.heart .heart-shine { stroke: none; }
+.heart[aria-pressed="true"] path { fill: var(--red); stroke: var(--ink); }
+.heart[aria-pressed="true"] .heart-shine { fill: none; stroke: var(--paper); stroke-width: 1.8; }
+.heart:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: -2px; border-radius: 50%; }
+.heart.pop svg { animation: heart-pop .35s ease-out; }
+@keyframes heart-pop { 50% { transform: rotate(-6deg) scale(1.2); } }
+
+.fav-count {
+  text-align: center; margin: 18px 0 4px;
+  font-family: "Patrick Hand", cursive; font-size: 1.2rem; color: var(--red);
+}
+.fav-count small { display: block; font-family: "Klee One", serif; font-size: .8rem; color: var(--ink-soft); }
+
 /* Calm "pop": a short rise and settle, nothing bouncy */
 .pop-in { animation: pop-in .5s ease-out; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(16px) rotate(-4deg) scale(.96); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .pop-in, .lightbox { animation: none; }
+  .card, .pop-in, .lightbox, .heart.pop svg { animation: none; }
+  .heart path { transition: none; }
   .env-screen, .env-screen * { transition: none !important; }
 }
 

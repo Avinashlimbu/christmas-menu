@@ -1,5 +1,6 @@
 // The shape of src/data/menu.json. TypeScript checks the JSON against these.
 export type DishData = {
+  id: string // stable key for saved hearts; never change it once guests may have hearted it
   name: string // English
   description: string // Japanese, です/ます
   tag?: string // small circled label, e.g. ベジ
@@ -49,6 +50,13 @@ export type CountdownData = {
   jpAfter: string
 }
 
+// Hearts: guests' favorite dishes, saved on their own phone only.
+export type HeartsData = {
+  label: string // screen-reader label on the heart button
+  count: string // {n} is replaced with the number
+  jpCount: string
+}
+
 export type FooterData = {
   signature: string
   thanks: string
@@ -85,6 +93,7 @@ export type Menu = {
   countdown: CountdownData
   header: HeaderData
   courses: CourseData[]
+  hearts: HeartsData
   footer: FooterData
 }
 
