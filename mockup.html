@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup · Christmas Menu 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Klee+One:wght@400;600&family=Patrick+Hand&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" />
+<style>
+  :root {
+    --paper: #f6efe2;
+    --ink: #3a2a1f;      /* dark-brown pencil */
+    --ink-soft: #6b5646;
+    --red: #d6452f;      /* riso red */
+    --pine: #2e6a4e;     /* riso green */
+    --mustard: #e3a82b;  /* riso mustard */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background-color: #e9dfcd;
+    color: var(--ink);
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* The card itself: paper with a grain made by an SVG noise filter (flat, no gradient) */
+  .card {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 56px 22px 40px;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Washi tape: translucent flat strips with torn-looking ends */
+  .tape {
+    position: absolute;
+    height: 26px;
+    width: 120px;
+    opacity: .82;
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 95%, 0 45%);
+  }
+  .tape.red   { background: repeating-linear-gradient(90deg, var(--red) 0 10px, #e0604c 10px 20px); }
+  .tape.green { background: var(--pine); }
+  .tape.mustard { background-color: var(--mustard);
+    background-image: radial-gradient(var(--paper) 1.6px, transparent 1.8px); background-size: 9px 9px; }
+  .tape.t1 { top: 14px; left: -18px; transform: rotate(-8deg); }
+  .tape.t2 { top: 20px; right: -14px; transform: rotate(6deg); width: 96px; }
+
+  /* Header */
+  .header { text-align: center; position: relative; }
+  .date {
+    display: inline-block;
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.05rem;
+    border: 2px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* wobbly hand-drawn box */
+    padding: 2px 14px;
+    transform: rotate(-2deg);
+  }
+  h1 {
+    font-family: "Caveat Brush", cursive;
+    font-weight: 400;
+    font-size: 3.6rem;
+    line-height: 1;
+    margin-top: 18px;
+    color: var(--red);
+    text-shadow: 3px 2px 0 var(--mustard); /* riso mis-registration, not a glow */
+  }
+  h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rotate(-3deg); }
+  .jp-title { font-family: "Klee One", serif; font-weight: 600; font-size: 1.1rem; margin-top: 10px; letter-spacing: .15em; }
+  .hello { font-size: .9rem; color: var(--ink-soft); margin: 14px auto 0; max-width: 30ch; }
+
+  .doodle { display: block; margin: 0 auto; }
+  .sprig { position: absolute; width: 64px; top: 64px; right: 4px; transform: rotate(18deg); }
+  .star  { position: absolute; width: 34px; top: 92px; left: 10px; transform: rotate(-12deg); }
+
+  .divider { width: 100%; height: 22px; margin: 30px 0 6px; }
+
+  /* Courses */
+  .course { margin-top: 26px; position: relative; }
+  .course-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .course-head svg { width: 46px; height: 46px; flex: none; }
+  .course h2 {
+    font-family: "Patrick Hand", cursive;
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+    padding: 4px 14px 2px;
+    color: var(--paper);
+    border-radius: 4px 14px 6px 12px;
+  }
+  .course h2 small { font-family: "Klee One", serif; font-size: .9rem; margin-left: 8px; opacity: .9; }
+  .course:nth-of-type(odd) h2  { background: var(--pine); transform: rotate(-1.5deg); }
+  .course:nth-of-type(even) h2 { background: var(--red); transform: rotate(1.2deg); }
+  .course:nth-of-type(3n) h2   { background: var(--mustard); color: var(--ink); }
+
+  .dish { display: grid; grid-template-columns: 30px 1fr; gap: 0 10px; padding: 12px 0; }
+  .dish + .dish { border-top: 2px dashed rgba(58,42,31,.25); }
+  .num {
+    font-family: "Caveat Brush", cursive;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--red);
+    text-align: center;
+  }
+  .dish h3 { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.4rem; line-height: 1.2; }
+  .dish h3 .mark { /* hand-drawn highlighter swipe */
+    background: linear-gradient(transparent 58%, rgba(227,168,43,.55) 58% 92%, transparent 92%);
+  }
+  .dish p { font-size: .9rem; color: var(--ink-soft); margin-top: 2px; }
+  .tag {
+    display: inline-block;
+    font-family: "Klee One", serif;
+    font-size: .72rem;
+    color: var(--pine);
+    border: 1.5px solid var(--pine);
+    border-radius: 50% 45% 55% 50%;
+    padding: 0 8px;
+    margin-left: 6px;
+    vertical-align: 3px;
+    transform: rotate(-4deg);
+  }
+
+  /* A polaroid-ish note taped in the middle: breaks the list rhythm */
+  .note {
+    margin: 28px 18px 8px;
+    padding: 14px 16px;
+    background: #fffaf0;
+    font-family: "Klee One", serif;
+    font-size: .95rem;
+    transform: rotate(-2deg);
+    position: relative;
+    box-shadow: 2px 3px 0 rgba(58,42,31,.12);  /* flat offset, no blur */
+  }
+  .note .tape { top: -12px; left: 50%; margin-left: -45px; width: 90px; height: 22px; transform: rotate(3deg); }
+  .note b { font-family: "Patrick Hand", cursive; font-weight: 400; color: var(--red); font-size: 1.15rem; }
+
+  /* Footer */
+  .footer { text-align: center; margin-top: 34px; }
+  .signature { font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--pine); transform: rotate(-3deg); }
+  .footer p:last-child { font-family: "Klee One", serif; font-size: .95rem; margin-top: 6px; }
+  .music {
+    position: fixed; right: 14px; bottom: 14px;
+    font-family: "Patrick Hand", cursive; font-size: .95rem;
+    background: var(--paper); color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 2px 12px; cursor: pointer;
+  }
+  .music:active { transform: rotate(-3deg); } /* the one gentle touch */
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tape red t1"></div>
+  <div class="tape mustard t2"></div>
+
+  <!-- pencil doodles: plain strokes, round caps, slightly uneven on purpose -->
+  <svg class="sprig" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 56 C24 40 36 26 54 8" stroke="#3a2a1f" stroke-width="2"/>
+    <path d="M20 44 l-9 -4 M20 44 l3 -9 M30 33 l-9 -5 M30 33 l3 -10 M40 22 l-8 -5 M40 22 l4 -9" stroke="#2e6a4e" stroke-width="3"/>
+    <circle cx="50" cy="16" r="4" fill="#d6452f"/><circle cx="44" cy="12" r="3.4" fill="#d6452f"/>
+  </svg>
+  <svg class="star" viewBox="0 0 40 40" fill="none" stroke="#e3a82b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 4 L24 16 L37 16 L26 24 L30 36 L20 28 L9 36 L13 24 L3 15 L16 16 Z"/>
+  </svg>
+
+  <header class="header">
+    <p class="date">Sat · Dec 26 · from 12:00</p>
+    <h1>Christmas<span>Lunch</span></h1>
+    <p class="jp-title">クリスマスのおしながき</p>
+    <p class="hello">今日は来てくださってありがとう。ゆっくり食べて、たくさん話しましょう。</p>
+  </header>
+
+  <svg class="divider" viewBox="0 0 400 22" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+    <path d="M4 12 C40 4 70 18 104 10 S170 4 206 12 S280 18 318 9 S376 8 396 13" stroke="#3a2a1f" stroke-width="2"/>
+    <path d="M190 6 l10 6 l-10 6 M210 6 l-10 6 l10 6" stroke="#d6452f" stroke-width="2"/>
+  </svg>
+
+  <section class="course">
+    <div class="course-head">
+      <!-- momo doodle -->
+      <svg viewBox="0 0 46 46" fill="none" stroke="#3a2a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 32 C6 20 16 12 23 12 C30 12 40 20 40 32 C34 36 12 36 6 32 Z" fill="#fffaf0"/>
+        <path d="M23 12 C21 18 22 24 23 34 M17 14 C17 20 19 26 19 34 M29 14 C29 20 27 26 27 34"/>
+        <path d="M20 9 Q23 5 26 9" stroke="#d6452f"/>
+      </svg>
+      <h2>Starters<small>前菜</small></h2>
+    </div>
+    <article class="dish">
+      <span class="num">1</span>
+      <div>
+        <h3><span class="mark">Chicken Momo</span><span class="tag">ネパール</span></h3>
+        <p>ネパールの蒸し餃子です。トマトとごまのアチャールをつけてどうぞ。</p>
+      </div>
+    </article>
+    <article class="dish">
+      <span class="num">2</span>
+      <div>
+        <h3>Smoked Salmon Toast</h3>
+        <p>カリッと焼いたパンに、サーモンとディルクリームをのせました。</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="course">
+    <div class="course-head">
+      <!-- roast plate doodle -->
+      <svg viewBox="0 0 46 46" fill="none" stroke="#3a2a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="23" cy="30" rx="19" ry="8"/>
+        <path d="M10 28 C10 18 18 13 24 14 C31 15 36 20 35 27" fill="#e3a82b"/>
+        <path d="M33 16 l6 -7 M37 9 l3 1 M37 9 l-1 -3"/>
+        <circle cx="14" cy="31" r="2" fill="#2e6a4e" stroke="none"/><circle cx="31" cy="32" r="2" fill="#d6452f" stroke="none"/>
+      </svg>
+      <h2>Mains<small>メイン</small></h2>
+    </div>
+    <article class="dish">
+      <span class="num">3</span>
+      <div>
+        <h3><span class="mark">Roast Chicken</span></h3>
+        <p>ハーブとレモンでじっくり焼きました。皮はパリッと、中はしっとりです。</p>
+      </div>
+    </article>
+    <article class="dish">
+      <span class="num">4</span>
+      <div>
+        <h3>Dal Bhat<span class="tag">ベジ</span></h3>
+        <p>やさしいスパイスの豆カレーとごはん。ネパールの家庭の味です。</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="note">
+    <div class="tape green"></div>
+    <b>P.S.</b> おかわりは自由です。苦手なものがあれば、気軽に教えてくださいね。
+  </div>
+
+  <section class="course">
+    <div class="course-head">
+      <!-- cake slice doodle -->
+      <svg viewBox="0 0 46 46" fill="none" stroke="#3a2a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 34 L40 34 L40 22 L6 26 Z" fill="#fffaf0"/>
+        <path d="M6 26 L32 12 L40 22" />
+        <path d="M6 30 L40 28" stroke="#d6452f" stroke-width="3"/>
+        <circle cx="31" cy="9" r="3" fill="#d6452f" stroke="none"/>
+        <path d="M31 6 q2 -3 5 -2" stroke="#2e6a4e"/>
+      </svg>
+      <h2>Desserts<small>デザート</small></h2>
+    </div>
+    <article class="dish">
+      <span class="num">5</span>
+      <div>
+        <h3><span class="mark">Strawberry Shortcake</span></h3>
+        <p>日本のクリスマスといえばこれ。ふわふわのスポンジにいちごをたっぷり。</p>
+      </div>
+    </article>
+    <article class="dish">
+      <span class="num">6</span>
+      <div>
+        <h3>Masala Chai</h3>
+        <p>シナモンとカルダモンの香るミルクティーです。あたたまりますよ。</p>
+      </div>
+    </article>
+  </section>
+
+  <svg class="divider" viewBox="0 0 400 22" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+    <path d="M4 10 C60 16 110 4 170 11 S300 18 396 9" stroke="#3a2a1f" stroke-width="2"/>
+  </svg>
+
+  <footer class="footer">
+    <p class="signature">With love, Avi &amp; Maiha</p>
+    <p>素敵なクリスマスを。メリークリスマス！</p>
+  </footer>
+
+  <button class="music" type="button">♪ music: off</button>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "envelope": {
+    "to": "For you",
+    "hint": "tap to open",
+    "jpHint": "タップしてひらいてね",
+    "seal": "A&M"
+  },
+  "note": {
+    "message": "Thank you for coming. We are so happy you're here!",
+    "jpMessage": "来てくださって本当にありがとうございます。今日はゆっくり楽しんでくださいね。",
+    "from": "Avi & Maiha",
+    "hint": "tap to continue"
+  },
+  "choose": {
+    "title": "What would you like to see?",
+    "menu": { "label": "The Menu", "jp": "おしながき" },
+    "gallery": { "label": "Photos", "jp": "2024・2025の写真" }
+  },
+  "header": {
+    "date": "Sat · Dec 26 · from 12:00",
+    "title": "Christmas",
+    "subtitle": "Lunch",
+    "jpTitle": "クリスマスのおしながき",
+    "hello": "今日は来てくださってありがとう。ゆっくり食べて、たくさん話しましょう。"
+  },
+  "courses": [
+    {
+      "name": "Starters",
+      "jp": "前菜",
+      "icon": "momo",
+      "dishes": [
+        {
+          "name": "Chicken Momo",
+          "description": "ネパールの蒸し餃子です。トマトとごまのアチャールをつけてどうぞ。",
+          "tag": "ネパール",
+          "highlight": true
+        },
+        {
+          "name": "Smoked Salmon Toast",
+          "description": "カリッと焼いたパンに、サーモンとディルクリームをのせました。"
+        },
+        {
+          "name": "Choila",
+          "description": "スパイスをもみこんだ鶏肉を、香ばしく焼きました。ネパールのお祝いの味です。",
+          "tag": "ピリ辛"
+        }
+      ]
+    },
+    {
+      "name": "Mains",
+      "jp": "メイン",
+      "icon": "roast",
+      "note": "おかわりは自由です。苦手なものがあれば、気軽に教えてくださいね。",
+      "dishes": [
+        {
+          "name": "Roast Chicken",
+          "description": "ハーブとレモンでじっくり焼きました。皮はパリッと、中はしっとりです。",
+          "highlight": true
+        },
+        {
+          "name": "Dal Bhat",
+          "description": "やさしいスパイスの豆カレーとごはん。ネパールの家庭の味です。",
+          "tag": "ベジ"
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "jp": "デザート",
+      "icon": "cake",
+      "dishes": [
+        {
+          "name": "Strawberry Shortcake",
+          "description": "日本のクリスマスといえばこれ。ふわふわのスポンジにいちごをたっぷり。",
+          "highlight": true
+        },
+        {
+          "name": "Masala Chai",
+          "description": "シナモンとカルダモンの香るミルクティーです。あたたまりますよ。"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "signature": "With love, Avi & Maiha",
+    "thanks": "素敵なクリスマスを。メリークリスマス！"
+  }
+}

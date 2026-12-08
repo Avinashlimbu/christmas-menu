@@ -1,51 +1,253 @@
-/* Hand-drawn holiday card: flat risograph colors on warm paper */
+/* Hand-drawn holiday card, ported from mockup.html. Flat risograph colors on warm paper. */
 :root {
-  --paper: #f7f1e3;
-  --pencil: #3b2a20;
-  --riso-red: #d6453d;
-  --pine: #2f5d50;
-  --mustard: #e0a526;
-
-  --font-hand-en: 'Patrick Hand', 'Klee One', cursive;
-  --font-hand-jp: 'Klee One', serif;
-  --font-body: 'Zen Kaku Gothic New', sans-serif;
+  --paper: #f6efe2;
+  --ink: #3a2a1f;      /* dark-brown pencil */
+  --ink-soft: #6b5646;
+  --red: #d6452f;      /* riso red */
+  --pine: #2e6a4e;     /* riso green */
+  --mustard: #e3a82b;  /* riso mustard */
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing: border-box; margin: 0; }
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--pencil);
-  font-family: var(--font-body);
+  background-color: #e9dfcd;
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", sans-serif;
   line-height: 1.7;
 }
 
+/* The card itself: paper with a grain made by an SVG noise filter (flat, no gradient) */
 .card {
-  max-width: 480px;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 3rem;
+  padding: 56px 22px 72px; /* room for the music button */
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
 }
 
-h1, h2, h3 { font-family: var(--font-hand-en); font-weight: 400; margin: 0; }
+/* Washi tape: translucent flat strips with torn-looking ends */
+.tape {
+  position: absolute;
+  height: 26px;
+  width: 120px;
+  opacity: .82;
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 95%, 0 45%);
+}
+.tape.red   { background: repeating-linear-gradient(90deg, var(--red) 0 10px, #e0604c 10px 20px); }
+.tape.green { background: var(--pine); }
+.tape.mustard { background-color: var(--mustard);
+  background-image: radial-gradient(var(--paper) 1.6px, transparent 1.8px); background-size: 9px 9px; }
+.tape.t1 { top: 14px; left: -18px; transform: rotate(-8deg); }
+.tape.t2 { top: 20px; right: -14px; transform: rotate(6deg); width: 96px; }
 
-.header { text-align: center; margin-bottom: 2.5rem; }
-.date { color: var(--pine); margin: 0 0 0.5rem; font-size: 0.9rem; }
-h1 { color: var(--riso-red); font-size: 3rem; line-height: 1.1; transform: rotate(-1.5deg); }
-.jp-title { font-family: var(--font-hand-jp); margin: 0.5rem 0 0; }
-
-.course { margin-bottom: 2.5rem; }
-h2 {
-  color: var(--pine);
-  font-size: 2rem;
-  border-bottom: 3px solid var(--mustard); /* placeholder for a hand-drawn divider */
+/* Header */
+.header { text-align: center; position: relative; }
+.date {
   display: inline-block;
-  margin-bottom: 1rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.05rem;
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* wobbly hand-drawn box */
+  padding: 2px 14px;
+  transform: rotate(-2deg);
+}
+h1 {
+  font-family: "Caveat Brush", cursive;
+  font-weight: 400;
+  font-size: 3.6rem;
+  line-height: 1;
+  margin-top: 18px;
+  color: var(--red);
+  text-shadow: 3px 2px 0 var(--mustard); /* riso mis-registration, not a glow */
+}
+h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rotate(-3deg); }
+.jp-title { font-family: "Klee One", serif; font-weight: 600; font-size: 1.1rem; margin-top: 10px; letter-spacing: .15em; }
+.hello { font-size: .9rem; color: var(--ink-soft); margin: 14px auto 0; max-width: 30ch; }
+
+.doodle { display: block; margin: 0 auto; }
+.sprig { position: absolute; width: 64px; top: 64px; right: 4px; transform: rotate(18deg); }
+.star  { position: absolute; width: 34px; top: 92px; left: 10px; transform: rotate(-12deg); }
+
+.divider { width: 100%; height: 22px; margin: 30px 0 6px; }
+
+/* Courses */
+.course { margin-top: 26px; position: relative; }
+.course-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.course-head svg { width: 46px; height: 46px; flex: none; }
+.course h2 {
+  font-family: "Patrick Hand", cursive;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1;
+  padding: 4px 14px 2px;
+  color: var(--paper);
+  border-radius: 4px 14px 6px 12px;
+}
+.course h2 small { font-family: "Klee One", serif; font-size: .9rem; margin-left: 8px; opacity: .9; }
+.course h2.tab-pine    { background: var(--pine); transform: rotate(-1.5deg); }
+.course h2.tab-red     { background: var(--red); transform: rotate(1.2deg); }
+.course h2.tab-mustard { background: var(--mustard); color: var(--ink); transform: rotate(-.8deg); }
+
+.dish { display: grid; grid-template-columns: 30px 1fr; gap: 0 10px; padding: 12px 0; }
+.dish + .dish { border-top: 2px dashed rgba(58,42,31,.25); }
+.num {
+  font-family: "Caveat Brush", cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--red);
+  text-align: center;
+}
+.dish h3 { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.4rem; line-height: 1.2; }
+.dish h3 .mark { /* hand-drawn highlighter swipe */
+  background: linear-gradient(transparent 58%, rgba(227,168,43,.55) 58% 92%, transparent 92%);
+}
+.dish p { font-size: .9rem; color: var(--ink-soft); margin-top: 2px; }
+.tag {
+  display: inline-block;
+  font-family: "Klee One", serif;
+  font-size: .72rem;
+  color: var(--pine);
+  border: 1.5px solid var(--pine);
+  border-radius: 50% 45% 55% 50%;
+  padding: 0 8px;
+  margin-left: 6px;
+  vertical-align: 3px;
+  transform: rotate(-4deg);
 }
 
-.dish { margin-bottom: 1.25rem; }
-h3 { font-size: 1.5rem; }
-.dish p { margin: 0.25rem 0 0; font-size: 0.95rem; }
+/* A polaroid-ish note taped in the middle: breaks the list rhythm */
+.note {
+  margin: 28px 18px 8px;
+  padding: 14px 16px;
+  background: #fffaf0;
+  font-family: "Klee One", serif;
+  font-size: .95rem;
+  transform: rotate(-2deg);
+  position: relative;
+  box-shadow: 2px 3px 0 rgba(58,42,31,.12);  /* flat offset, no blur */
+}
+.note .tape { top: -12px; left: 50%; margin-left: -45px; width: 90px; height: 22px; transform: rotate(3deg); }
+.note b { font-family: "Patrick Hand", cursive; font-weight: 400; color: var(--red); font-size: 1.15rem; }
 
-.footer { text-align: center; margin-top: 3rem; }
-.signature { font-family: var(--font-hand-en); color: var(--riso-red); font-size: 1.6rem; margin: 0; }
+/* Footer */
+.footer { text-align: center; margin-top: 34px; }
+.signature { font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--pine); transform: rotate(-3deg); }
+.footer p:last-child { font-family: "Klee One", serif; font-size: .95rem; margin-top: 6px; }
+.music, .back {
+  position: fixed; right: 14px; bottom: 14px;
+  font-family: "Patrick Hand", cursive; font-size: .95rem;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: 2px 12px; cursor: pointer;
+}
+.music:active, .back:active { transform: rotate(-3deg); } /* the one gentle touch */
+.back { right: auto; left: 14px; }
+
+/* Envelope intro. Layers, back to front: back, letter, front pocket, flap, seal. */
+.env-screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  padding: 24px;
+  transition: opacity .5s ease 1.5s; /* fades last, after the card has slid up */
+}
+.env-screen.is-opening { opacity: 0; }
+.env-to { font-family: "Caveat Brush", cursive; font-size: 2.2rem; color: var(--pine); transform: rotate(-3deg); }
+.env-hint { font-family: "Patrick Hand", cursive; font-size: 1.2rem; text-align: center; line-height: 1.3; }
+.env-hint small { display: block; font-family: "Klee One", serif; font-size: .85rem; color: var(--ink-soft); }
+
+.envelope {
+  position: relative;
+  width: min(300px, 82vw); aspect-ratio: 3 / 2;
+  border: 0; padding: 0; background: none; cursor: pointer;
+  perspective: 900px; /* gives the flap real depth when it folds back */
+  transform: rotate(-2deg);
+}
+.envelope svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.envelope svg path, .envelope svg rect { stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.env-back { z-index: 1; height: 100%; }
+.env-back rect { fill: #e6d3b3; }
+.env-front { z-index: 3; height: 100%; }
+.env-front path { fill: #f1e4cc; }
+.env-front .env-fold { fill: none; stroke-width: 1.4; opacity: .6; }
+
+.env-letter {
+  position: absolute; z-index: 2; left: 8%; right: 8%; top: 6%; height: 86%;
+  background: var(--paper); border: 1.5px solid var(--ink-soft);
+  font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--red);
+  display: flex; justify-content: center; padding-top: 6px;
+  transition: transform .7s ease-out .65s;
+}
+.is-opening .env-letter { transform: translateY(-58%); }
+
+.env-flap {
+  z-index: 4; height: 56%;
+  transform-origin: top;
+  /* z-index jumps behind the letter halfway through the fold, so the card can slide out in front */
+  transition: transform .7s ease-in-out .15s, z-index 0s linear .5s;
+}
+.env-flap path { fill: #efdfc4; }
+.is-opening .env-flap { transform: rotateX(180deg); z-index: 0; }
+
+.env-seal {
+  position: absolute; z-index: 5; left: 50%; top: 56%;
+  width: 58px; height: 58px; margin: -29px 0 0 -29px;
+  display: grid; place-items: center;
+  background: var(--red); border: 3px solid #b23a26;
+  border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; /* lumpy, like real wax */
+  font-family: "Caveat Brush", cursive; font-size: 1.25rem; color: var(--paper);
+  transform: rotate(-10deg);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.is-opening .env-seal { opacity: 0; transform: rotate(-24deg) scale(.8); }
+
+/* The menu card settles in after the envelope fades */
+.card { animation: card-in .6s ease-out; }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Welcome note: a small taped card that pops out of the envelope */
+.note-screen, .choose-screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  padding: 24px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.welcome-note {
+  position: relative; width: min(320px, 86vw);
+  padding: 34px 24px 22px;
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  transform: rotate(-2deg);
+  text-align: center;
+}
+.welcome-note .tape { top: -13px; left: 50%; margin-left: -50px; width: 100px; }
+.welcome-en { font-family: "Caveat Brush", cursive; font-size: 1.7rem; line-height: 1.2; color: var(--red); }
+.welcome-jp { font-family: "Klee One", serif; font-size: .95rem; margin-top: 12px; }
+.welcome-from { font-family: "Patrick Hand", cursive; font-size: 1.15rem; color: var(--pine); margin-top: 14px; text-align: right; }
+
+/* Choose: two paper tags tilted opposite ways */
+.choose-screen { cursor: default; }
+.choose-title { font-family: "Patrick Hand", cursive; font-weight: 400; font-size: 1.5rem; text-align: center; }
+.pick {
+  width: min(260px, 76vw); padding: 18px 16px;
+  font-family: "Caveat Brush", cursive; font-size: 2.2rem; line-height: 1.1;
+  color: var(--paper); border: 2px solid var(--ink); cursor: pointer;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* wobbly hand-drawn box */
+}
+.pick small { display: block; font-family: "Klee One", serif; font-size: .95rem; margin-top: 4px; }
+.pick-menu { background: var(--red); transform: rotate(-3deg); }
+.pick-gallery { background: var(--pine); transform: rotate(2deg); }
+.pick:active { transform: rotate(0deg); }
+
+.gallery-soon { text-align: center; padding-top: 120px; }
+.gallery-soon p { font-family: "Klee One", serif; margin-top: 12px; }
+
+/* Calm "pop": a short rise and settle, nothing bouncy */
+.pop-in { animation: pop-in .5s ease-out; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) rotate(-4deg) scale(.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .pop-in { animation: none; }
+  .env-screen, .env-screen * { transition: none !important; }
+}

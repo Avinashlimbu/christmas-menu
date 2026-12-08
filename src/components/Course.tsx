@@ -1,0 +1,38 @@
+import type { CourseData } from '../types'
+import { CourseIcon } from './Doodles'
+import Dish from './Dish'
+
+// Course tabs cycle through pine, red, mustard.
+const TAB_COLORS = ['pine', 'red', 'mustard'] as const
+
+type Props = {
+  course: CourseData
+  index: number // position in the menu, picks the tab color
+  firstNumber: number // dish numbers continue across courses
+}
+
+export default function Course({ course, index, firstNumber }: Props) {
+  return (
+    <>
+      <section className="course">
+        <div className="course-head">
+          {course.icon && <CourseIcon name={course.icon} />}
+          <h2 className={`tab-${TAB_COLORS[index % TAB_COLORS.length]}`}>
+            {course.name}
+            <small lang="ja">{course.jp}</small>
+          </h2>
+        </div>
+        {course.dishes.map((dish, i) => (
+          <Dish key={dish.name} number={firstNumber + i} {...dish} />
+        ))}
+      </section>
+
+      {course.note && (
+        <aside className="note" lang="ja">
+          <div className="tape green" />
+          <b>P.S.</b> {course.note}
+        </aside>
+      )}
+    </>
+  )
+}

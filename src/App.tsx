@@ -1,25 +1,62 @@
-// Placeholder for step 3. Real dishes move to src/data/menu.json in step 4.
+import { useState } from 'react'
+import menuJson from './data/menu.json'
+import type { Menu } from './types'
+import Header from './components/Header'
+import Course from './components/Course'
+import Footer from './components/Footer'
+import MusicToggle from './components/MusicToggle'
+import Envelope from './components/Envelope'
+import Note from './components/Note'
+import Choose from './components/Choose'
+import Gallery from './components/Gallery'
+import { Divider, Sprig, Star } from './components/Doodles'
+
+const menu = menuJson as Menu
+
+type Screen = 'envelope' | 'note' | 'choose' | 'menu' | 'gallery'
+
+// Dish numbers run 1, 2, 3… across the whole menu, so each course starts where the last ended.
+const firstNumbers = menu.courses.reduce<number[]>(
+  (starts, _course, i) => [...starts, i === 0 ? 1 : starts[i - 1] + menu.courses[i - 1].dishes.length],
+  [],
+)
+
 export default function App() {
+  // Which screen is showing. Guests go envelope → note → choose, then menu or gallery.
+  const [screen, setScreen] = useState<Screen>('envelope')
+
+  if (screen === 'envelope') {
+    return <Envelope {...menu.envelope} title={menu.header.title} onOpen={() => setScreen('note')} />
+  }
+  if (screen === 'note') return <Note {...menu.note} onNext={() => setScreen('choose')} />
+  if (screen === 'choose') return <Choose {...menu.choose} onPick={setScreen} />
+
+  const back = (
+    <button className="back" type="button" onClick={() => setScreen('choose')}>
+      ← back
+    </button>
+  )
+
+  if (screen === 'gallery') return <><Gallery />{back}</>
+
   return (
     <main className="card">
-      <header className="header">
-        <p className="date">Saturday, December 26, 2026 · 12:00</p>
-        <h1>Christmas Menu</h1>
-        <p className="jp-title">クリスマスのおしながき</p>
-      </header>
+      <div className="tape red t1" />
+      <div className="tape mustard t2" />
+      <Sprig />
+      <Star />
 
-      <section className="course">
-        <h2>Starters</h2>
-        <article className="dish">
-          <h3>Sample dish</h3>
-          <p>ここに料理の説明が入ります。どうぞお楽しみください。</p>
-        </article>
-      </section>
+      <Header {...menu.header} />
+      <Divider fancy />
 
-      <footer className="footer">
-        <p className="signature">With love, Avi &amp; Maiha</p>
-        <p>来てくださって、ありがとうございます。</p>
-      </footer>
+      {menu.courses.map((course, i) => (
+        <Course key={course.name} course={course} index={i} firstNumber={firstNumbers[i]} />
+      ))}
+
+      <Divider />
+      <Footer {...menu.footer} />
+      <MusicToggle />
+      {back}
     </main>
   )
 }
