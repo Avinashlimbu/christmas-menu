@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import type { EnvelopeData } from '../types'
+import type { CountdownData, EnvelopeData } from '../types'
+import Postmark from './Postmark'
 
 type Props = EnvelopeData & {
   title: string // shown on the little card peeking out
+  countdown: CountdownData
   onOpen: () => void // called once the opening animation has finished
 }
 
 // Closed envelope with a wax seal. One tap: seal lifts, flap opens, card slides up, screen fades.
-export default function Envelope({ to, hint, jpHint, seal, title, onOpen }: Props) {
+export default function Envelope({ to, hint, jpHint, seal, title, countdown, onOpen }: Props) {
   const [opening, setOpening] = useState(false)
 
   function open() {
@@ -42,6 +44,8 @@ export default function Envelope({ to, hint, jpHint, seal, title, onOpen }: Prop
         </svg>
 
         <span className="env-seal">{seal}</span>
+
+        <Postmark {...countdown} />
       </button>
 
       <p className="env-hint">
