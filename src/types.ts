@@ -69,6 +69,7 @@ export type EnvelopeData = {
   hint: string // "tap to open"
   jpHint: string
   seal: string // initials on the wax seal
+  letter: string // on the card that slides out when it opens; \n starts a new line
 }
 
 export type NoteData = {

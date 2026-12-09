@@ -34,7 +34,7 @@ export default function App() {
   const favorites = [...hearted].filter((id) => dishIds.has(id)).length
 
   if (screen === 'envelope') {
-    return <Envelope {...menu.envelope} title={menu.header.title} countdown={menu.countdown} onOpen={() => setScreen('note')} />
+    return <Envelope {...menu.envelope} countdown={menu.countdown} onOpen={() => setScreen('note')} />
   }
   if (screen === 'note') return <Note {...menu.note} onNext={() => setScreen('choose')} />
   if (screen === 'choose') return <Choose {...menu.choose} onPick={setScreen} />

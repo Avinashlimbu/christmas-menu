@@ -3,11 +3,12 @@
     "to": "For you",
     "hint": "tap to open",
     "jpHint": "タップしてひらいてね",
-    "seal": "A&M"
+    "seal": "A&M",
+    "letter": "Christmas\nInvitation"
   },
   "note": {
-    "message": "Thank you for coming. We are so happy you're here!",
-    "jpMessage": "来てくださって本当にありがとうございます。今日はゆっくり楽しんでくださいね。",
+    "message": "Thanks for always coming! We're so excited to party with you this year!",
+    "jpMessage": "いつも来てくれてありがとう！今年もみんなとパーティーできるのが楽しみ！",
     "from": "Avi & Maiha",
     "hint": "tap to continue"
   },
