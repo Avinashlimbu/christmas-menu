@@ -91,6 +91,9 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .course h2.tab-mustard { background: var(--mustard); color: var(--ink); transform: rotate(-.8deg); }
 
 .dish { display: grid; grid-template-columns: 30px 1fr 44px; gap: 0 6px; padding: 12px 0; }
+.drink-table { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 8px; }
+.drink-table li { font-family: "Patrick Hand", cursive; font-size: 1.15rem; line-height: 1.2; padding: 8px 0; border-bottom: 2px dashed rgba(58,42,31,.25); }
+.drink-table small { display: block; font-family: "Klee One", serif; font-size: .8rem; color: var(--ink-soft); }
 .dish + .dish { border-top: 2px dashed rgba(58,42,31,.25); }
 .num {
   font-family: "Caveat Brush", cursive;
@@ -104,6 +107,7 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
   background: linear-gradient(transparent 58%, rgba(227,168,43,.55) 58% 92%, transparent 92%);
 }
 .dish p { font-size: .9rem; color: var(--ink-soft); margin-top: 2px; }
+.dish .jp-name { font-family: "Klee One", serif; font-size: .85rem; margin-top: 0; }
 .tag {
   display: inline-block;
   font-family: "Klee One", serif;
@@ -176,7 +180,7 @@ h1 span { display: block; color: var(--pine); font-size: 2.6rem; transform: rota
 .env-letter {
   position: absolute; z-index: 2; left: 8%; right: 8%; top: 6%; height: 86%;
   background: var(--paper); border: 1.5px solid var(--ink-soft);
-  font-family: "Caveat Brush", cursive; font-size: 2rem; color: var(--red);
+  font-family: "Caveat Brush", cursive; font-size: 1.8rem; line-height: 1.1; color: var(--red); white-space: pre-line; text-align: center;
   display: flex; justify-content: center; padding-top: 6px;
   transition: transform .7s ease-out .65s;
 }
