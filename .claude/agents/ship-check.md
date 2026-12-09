@@ -28,7 +28,7 @@ Never read `node_modules`, `package-lock.json` or `dist/` contents beyond what a
    `index.html` exists. In `dist/index.html` the favicon and og image links include the
    `/christmas-menu/` base (or are absolute URLs). Flag any photo over 300 KB.
 6. **OG tags.** `index.html` has og:title, og:description, og:url, og:image (absolute URL),
-   og:image:width/height and twitter:card. `public/og-image.png` exists and is 1200×630
+   og:image:width/height and twitter:card. `public/og-image-party.png` exists and is 1200×630
    (`sips -g pixelWidth -g pixelHeight`).
 7. **Phone layout and console.** Run `npm run preview -- --port 4173` in the background, wait
    until it responds, then use headless Chrome at
