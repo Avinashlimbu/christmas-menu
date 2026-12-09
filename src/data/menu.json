@@ -14,7 +14,7 @@
   "choose": {
     "title": "What would you like to see?",
     "menu": { "label": "The Menu", "jp": "おしながき" },
-    "gallery": { "label": "Photos", "jp": "2024・2025の写真" }
+    "gallery": { "label": "Photos", "jp": "今までのふりかえり" }
   },
   "location": {
     "name": "Minami Urawa",
@@ -41,9 +41,9 @@
   "header": {
     "date": "Sat · Dec 26 · from 12:00",
     "title": "Christmas",
-    "subtitle": "Lunch",
-    "jpTitle": "クリスマスのおしながき",
-    "hello": "今日は来てくださってありがとう。ゆっくり食べて、たくさん話しましょう。"
+    "subtitle": "Party",
+    "jpTitle": "クリスマスパーティー",
+    "hello": "今年も来てくれてありがとう！準備はばっちり。いっぱい食べて、いっぱい楽しもうね。"
   },
   "courses": [
     {
@@ -52,22 +52,56 @@
       "icon": "momo",
       "dishes": [
         {
-          "id": "chicken-momo",
-          "name": "Chicken Momo",
-          "description": "ネパールの蒸し餃子です。トマトとごまのアチャールをつけてどうぞ。",
-          "tag": "ネパール",
-          "highlight": true
+          "id": "smoked-salmon-rice-crackers",
+          "name": "Smoked Salmon on Rice Crackers",
+          "jp": "スモークサーモンのおせんべい",
+          "description": "おせんべいに、柚子のクリームチーズとスモークサーモンをのせました。",
+          "tag": "ゆず"
         },
         {
-          "id": "smoked-salmon-toast",
-          "name": "Smoked Salmon Toast",
-          "description": "カリッと焼いたパンに、サーモンとディルクリームをのせました。"
+          "id": "cheese-charcuterie-board",
+          "name": "Cheese & Charcuterie Board",
+          "jp": "チーズと生ハムの盛り合わせ",
+          "description": "チーズとサラミ、生ハムの盛り合わせです。お好きなだけどうぞ。"
         },
         {
-          "id": "choila",
-          "name": "Choila",
-          "description": "スパイスをもみこんだ鶏肉を、香ばしく焼きました。ネパールのお祝いの味です。",
-          "tag": "ピリ辛"
+          "id": "pork-momo",
+          "name": "Pork Momo",
+          "jp": "ポークモモ",
+          "description": "ネパールの豚肉の蒸し餃子です。トマトソースをつけてどうぞ。",
+          "tag": "ネパール"
+        }
+      ]
+    },
+    {
+      "name": "Soup",
+      "jp": "スープ",
+      "dishes": [
+        {
+          "id": "mushroom-veloute",
+          "name": "Mushroom Velouté",
+          "jp": "きのこのポタージュ",
+          "description": "しいたけと舞茸のなめらかなスープです。お醤油をほんの少し加えました。"
+        }
+      ]
+    },
+    {
+      "name": "Salads",
+      "jp": "サラダ",
+      "dishes": [
+        {
+          "id": "guacamole-chips",
+          "name": "Guacamole & Chips",
+          "jp": "ワカモレ＆チップス",
+          "description": "熟したアボカドのディップです。チップスですくってどうぞ。",
+          "tag": "ベジ"
+        },
+        {
+          "id": "green-salad",
+          "name": "Green Salad",
+          "jp": "グリーンサラダ",
+          "description": "旬の葉野菜を使ったシンプルなサラダです。さっぱりとどうぞ。",
+          "tag": "ベジ"
         }
       ]
     },
@@ -78,15 +112,16 @@
       "note": "おかわりは自由です。苦手なものがあれば、気軽に教えてくださいね。",
       "dishes": [
         {
-          "id": "roast-chicken",
-          "name": "Roast Chicken",
-          "description": "ハーブとレモンでじっくり焼きました。皮はパリッと、中はしっとりです。",
-          "highlight": true
+          "id": "fried-chicken",
+          "name": "Fried Chicken",
+          "jp": "フライドチキン",
+          "description": "KFC風に揚げたフライドチキンです。ピリ辛ソースとマヨソースの2種類でどうぞ。"
         },
         {
-          "id": "dal-bhat",
-          "name": "Dal Bhat",
-          "description": "やさしいスパイスの豆カレーとごはん。ネパールの家庭の味です。",
+          "id": "fried-potatoes",
+          "name": "Fried Potatoes",
+          "jp": "フライドポテト",
+          "description": "揚げたてのフライドポテトです。チキンと一緒にどうぞ。",
           "tag": "ベジ"
         }
       ]
@@ -97,15 +132,87 @@
       "icon": "cake",
       "dishes": [
         {
-          "id": "strawberry-shortcake",
-          "name": "Strawberry Shortcake",
-          "description": "日本のクリスマスといえばこれ。ふわふわのスポンジにいちごをたっぷり。",
-          "highlight": true
+          "id": "christmas-cake",
+          "name": "Christmas Cake",
+          "jp": "クリスマスケーキ",
+          "description": "クリスマスといえばやっぱりケーキ。どんなケーキかは当日のお楽しみです。"
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "jp": "お飲み物",
+      "layout": "table",
+      "dishes": [
+        {
+          "id": "beer",
+          "name": "Beer",
+          "jp": "ビール"
         },
         {
-          "id": "masala-chai",
-          "name": "Masala Chai",
-          "description": "シナモンとカルダモンの香るミルクティーです。あたたまりますよ。"
+          "id": "wine",
+          "name": "Wine",
+          "jp": "ワイン"
+        },
+        {
+          "id": "japanese-sake",
+          "name": "Japanese Sake",
+          "jp": "日本酒"
+        },
+        {
+          "id": "whisky",
+          "name": "Whisky",
+          "jp": "ウイスキー"
+        },
+        {
+          "id": "chuhai",
+          "name": "Chu-hi",
+          "jp": "チューハイ"
+        },
+        {
+          "id": "coke",
+          "name": "Coke",
+          "jp": "コーラ"
+        },
+        {
+          "id": "ginger-ale",
+          "name": "Ginger Ale",
+          "jp": "ジンジャーエール"
+        },
+        {
+          "id": "orange-juice",
+          "name": "Orange Juice",
+          "jp": "オレンジジュース"
+        },
+        {
+          "id": "soda-water",
+          "name": "Soda Water",
+          "jp": "炭酸水"
+        },
+        {
+          "id": "oolong-tea",
+          "name": "Oolong Tea",
+          "jp": "烏龍茶"
+        },
+        {
+          "id": "green-tea",
+          "name": "Green Tea",
+          "jp": "緑茶"
+        },
+        {
+          "id": "tea",
+          "name": "Tea",
+          "jp": "紅茶"
+        },
+        {
+          "id": "coffee",
+          "name": "Coffee",
+          "jp": "コーヒー"
+        },
+        {
+          "id": "cocoa",
+          "name": "Cocoa",
+          "jp": "ココア"
         }
       ]
     }

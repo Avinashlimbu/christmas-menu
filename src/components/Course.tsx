@@ -25,7 +25,16 @@ export default function Course({ course, index, firstNumber, hearted, onHeart, h
             <small lang="ja">{course.jp}</small>
           </h2>
         </div>
-        {course.dishes.map((dish, i) => (
+        {course.layout === 'table' ? (
+          <ul className="drink-table">
+            {course.dishes.map((dish) => (
+              <li key={dish.id}>
+                {dish.name}
+                {dish.jp && <small lang="ja">{dish.jp}</small>}
+              </li>
+            ))}
+          </ul>
+        ) : course.dishes.map((dish, i) => (
           <Dish
             key={dish.id}
             number={firstNumber + i}

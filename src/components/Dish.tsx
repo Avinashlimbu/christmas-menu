@@ -9,7 +9,7 @@ type Props = DishData & {
   heartLabel: string // screen-reader label, e.g. "favorite"
 }
 
-export default function Dish({ id, number, name, description, tag, highlight, hearted, onHeart, heartLabel }: Props) {
+export default function Dish({ id, number, name, jp, description, tag, highlight, hearted, onHeart, heartLabel }: Props) {
   // Pop only right after a tap, not for hearts loaded from storage.
   const [pop, setPop] = useState(false)
 
@@ -21,7 +21,8 @@ export default function Dish({ id, number, name, description, tag, highlight, he
           {highlight ? <span className="mark">{name}</span> : name}
           {tag && <span className="tag">{tag}</span>}
         </h3>
-        <p lang="ja">{description}</p>
+        {jp && <p className="jp-name" lang="ja">{jp}</p>}
+        {description && <p lang="ja">{description}</p>}
       </div>
       <button
         type="button"

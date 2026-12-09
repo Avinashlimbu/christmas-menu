@@ -26,6 +26,8 @@ and optionally an `icon`, which must be one of `momo`, `roast`, `cake`).
 - Example: `ネパールの蒸し餃子です。トマトとごまのアチャールをつけてどうぞ。`
 
 ## 3. Optional fields (only if they fit)
+- `jp`: the dish name in Japanese so guests can read it, usually katakana (`Fried Chicken` → `フライドチキン`). Add it to every dish.
+- Drinks get no `description`, only `name` and `jp` (keep `jp` short: the Drinks course uses `layout: "table"`, a two-column list).
 - `tag`: a short Japanese label, e.g. `ベジ`, `ネパール`, `ピリ辛`
 - `highlight: true`: the mustard marker. Use for at most one dish per course,
   and only if Avi calls it a signature or favorite dish.
@@ -34,7 +36,7 @@ and optionally an `icon`, which must be one of `momo`, `roast`, `cake`).
 - Append the dish to the end of the course's `dishes` array, unless Avi says where
 - Give it an `id`: the English name in lowercase kebab-case (`Chicken Momo` → `chicken-momo`).
   It must be unique, and never change it later: guests' saved hearts are keyed by it.
-- Keep the existing 2-space formatting and field order: `id`, `name`, `description`, `tag`, `highlight`
+- Keep the existing 2-space formatting and field order: `id`, `name`, `jp`, `description`, `tag`, `highlight`
 - Don't add a dish whose name is already in the menu. Point out the duplicate instead.
 
 ## 5. Check and report

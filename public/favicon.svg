@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- hand-drawn Santa hat in the menu's riso colors -->
+  <path d="M12 46 C14 30 22 14 38 11 C47 10 53 17 54 27 C50 22 45 21 42 24 C46 30 48 38 50 46 Z" fill="#d6452f" stroke="#3a2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 45 C20 42 40 42 56 45 C57 49 56 53 55 56 C40 53 22 53 9 56 C7 53 7 49 8 45 Z" fill="#f6efe2" stroke="#3a2a1f" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="54" cy="29" r="6" fill="#f6efe2" stroke="#3a2a1f" stroke-width="3"/>
+</svg>

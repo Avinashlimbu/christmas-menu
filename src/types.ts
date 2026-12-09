@@ -2,7 +2,8 @@
 export type DishData = {
   id: string // stable key for saved hearts; never change it once guests may have hearted it
   name: string // English
-  description: string // Japanese, です/ます
+  jp?: string // Japanese name (katakana is fine) shown under the English name
+  description?: string // Japanese, です/ます; leave out for simple items like drinks
   tag?: string // small circled label, e.g. ベジ
   highlight?: boolean // mustard highlighter swipe on the name
 }
@@ -11,6 +12,7 @@ export type CourseData = {
   name: string
   jp: string
   icon?: 'momo' | 'roast' | 'cake'
+  layout?: 'table' // compact two-column list: no numbers, descriptions or hearts (drinks)
   note?: string // taped P.S. note shown after this course
   dishes: DishData[]
 }
