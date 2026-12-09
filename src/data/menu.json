@@ -54,9 +54,9 @@
       "dishes": [
         {
           "id": "smoked-salmon-rice-crackers",
-          "name": "Smoked Salmon on Rice Crackers",
-          "jp": "スモークサーモンのおせんべい",
-          "description": "おせんべいに、柚子のクリームチーズとスモークサーモンをのせました。",
+          "name": "Smoked Salmon on Crackers",
+          "jp": "スモークサーモンのクラッカー",
+          "description": "クラッカーに、柚子のクリームチーズとスモークサーモンをのせました。",
           "tag": "ゆず"
         },
         {
@@ -80,9 +80,9 @@
       "dishes": [
         {
           "id": "mushroom-veloute",
-          "name": "Mushroom Velouté",
-          "jp": "きのこのポタージュ",
-          "description": "しいたけと舞茸のなめらかなスープです。お醤油をほんの少し加えました。"
+          "name": "Shiitake Velouté",
+          "jp": "しいたけのポタージュ",
+          "description": "しいたけのなめらかなスープです。お醤油をほんの少し加えました。"
         }
       ]
     },
@@ -94,7 +94,7 @@
           "id": "guacamole-chips",
           "name": "Guacamole & Chips",
           "jp": "ワカモレ＆チップス",
-          "description": "熟したアボカドのディップです。チップスですくってどうぞ。",
+          "description": "アボカドのディップです。チップスですくってどうぞ。",
           "tag": "ベジ"
         },
         {
