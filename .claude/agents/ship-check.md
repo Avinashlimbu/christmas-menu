@@ -36,6 +36,8 @@ Never read `node_modules`, `package-lock.json` or `dist/` contents beyond what a
    - screenshot at 375×812: `--headless --hide-scrollbars --window-size=375,812 --screenshot=<scratch>/ship-375.png http://localhost:4173/christmas-menu/`
    - console: same URL with `--headless --enable-logging=stderr --v=0 --dump-dom`, and grep stderr for `CONSOLE` errors and failed loads (404).
    Read the screenshot and check nothing is cut off or overflowing sideways.
+   Headless Chrome can't size a window below about 500px: it lays the page out wider and crops it,
+   so centred content looks pushed right. Treat that as ⚠️ "check at 375px in a browser", not ❌.
    Save screenshots to a temp folder (`mktemp -d`), never the repo. Stop the preview server when done.
 8. **Deploy workflow.** `.github/workflows/main.yml` is the only workflow; it triggers on push to
    main, runs `npm ci` and `npm run build`, uploads `./dist` and deploys with `actions/deploy-pages`.
