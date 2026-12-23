@@ -53,10 +53,10 @@
       "icon": "momo",
       "dishes": [
         {
-          "id": "smoked-salmon-rice-crackers",
-          "name": "Smoked Salmon on Crackers",
-          "jp": "スモークサーモンのクラッカー",
-          "description": "クラッカーに、柚子のクリームチーズとスモークサーモンをのせました。",
+          "id": "ham-crackers",
+          "name": "Ham on Crackers",
+          "jp": "ハムのクラッカー",
+          "description": "クラッカーに、柚子のクリームチーズとハムをのせました。",
           "tag": "ゆず"
         },
         {
